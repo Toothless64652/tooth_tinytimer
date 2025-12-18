@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TinyTimer | Gentle Pomodoro</title>
+    <meta
+      name="description"
+      content="TinyTimer is a minimal Pomodoro-style timer with adaptive breaks and a calming circular animation."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="app-title">TinyTimer</h1>
+        <p class="app-subtitle">
+          25‑minute focus sessions with gentle, adaptive breaks.
+        </p>
+      </header>
+
+      <section class="timer-shell">
+        <div class="circle-wrap">
+          <svg
+            class="timer-ring"
+            width="220"
+            height="220"
+            viewBox="0 0 120 120"
+          >
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a5b4fc" />
+                <stop offset="50%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#22c55e" />
+              </linearGradient>
+            </defs>
+            <circle
+              class="ring-bg"
+              cx="60"
+              cy="60"
+              r="52"
+            ></circle>
+            <circle
+              class="ring-progress"
+              cx="60"
+              cy="60"
+              r="52"
+            ></circle>
+          </svg>
+
+          <div class="timer-core" id="timerCore">
+            <p class="mode-label" id="modeLabel">Focus</p>
+            <p class="timer-display" id="timeDisplay">25:00</p>
+            <p class="sub-label" id="subLabel">Session 1 • 25 min</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button class="btn primary" id="startButton" type="button">Start</button>
+        <button class="btn ghost" id="pauseButton" type="button">Pause</button>
+        <button class="btn ghost" id="resetButton" type="button">Reset</button>
+      </section>
+
+      <section class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Focus sessions today</span>
+          <span class="meta-value" id="focusCount">0</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Next break length</span>
+          <span class="meta-value" id="nextBreakLabel">5 min</span>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p class="hint">
+          TinyTimer will gently extend your break a little after every third completed focus session.
+        </p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
